@@ -87,7 +87,7 @@ const Login = ({ navigation }: any) => {
             onPress={handleLogin}
             activeOpacity={0.8}
           >
-            <Text style={styles.buttonText}>LOGIN</Text>
+            <Text style={styles.buttonText}>Get OTP</Text>
           </TouchableOpacity>
 
           <View style={styles.socialContainer}>

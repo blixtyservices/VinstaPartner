@@ -34,26 +34,46 @@ const TOP_SPACE =
 const TAB_BAR_HEIGHT = Platform.OS === 'android' ? rs(90) : rs(70);
 
 const SECTIONS = [
-  { title: 'Restaurant Information', icon: require('../../../assets/profile2.png'),
-     route: 'RestroInformation', key: 'restaurant' },
-  { title: 'Delivery Partners', icon: require('../../../assets/expressdelivery.png'), route: 
-    'DeliveryPartners', key: 'delivery' },
-  { title: 'Order Management', icon: require('../../../assets/order.png'), 
-    route: 'OrderManagements', key: 'orders' },
-  { title: 'Menu Management', icon: require('../../../assets/menu.png'),
-     route: 'MenuManagements', key: 'menu' },
-  { title: 'Payouts & Earnings', icon: require('../../../assets/wallet.png'),
-     route: 'Payoutsearning', key: 'earnings' },
-  { title: 'Delivery Settings', icon: require('../../../assets/settings1.png'),
-     route: 'DeliverySetting', key: 'deliverySettings' },
-  { title: 'Ratings & Reviews', icon: require('../../../assets/star.png'),
-     route: 'Ratingreview', key: 'reviews' },
-  { title: 'Documents & Verification', icon: require('../../../assets/document.png'),
-     route: 'DocandVeri', key: 'documents' },
-  { title: 'Notifications & Preferences', icon: require('../../../assets/notification.png'),
-     route: 'NotiandPrefere', key: 'notifications' },
-  { title: 'Help & Support', icon: require('../../../assets/support.png'), route: 
-    'HelpandSupport', key: 'support' },
+  {
+    title: 'Restaurant Information', icon: require('../../../assets/profile2.png'),
+    route: 'RestroInformation', key: 'restaurant'
+  },
+  {
+    title: 'Delivery Partners', icon: require('../../../assets/expressdelivery.png'), route:
+      'DeliveryPartners', key: 'delivery'
+  },
+  {
+    title: 'Order Management', icon: require('../../../assets/order.png'),
+    route: 'OrderManagements', key: 'orders'
+  },
+  {
+    title: 'Menu Management', icon: require('../../../assets/menu.png'),
+    route: 'MenuManagements', key: 'menu'
+  },
+  {
+    title: 'Payouts & Earnings', icon: require('../../../assets/wallet.png'),
+    route: 'Payoutsearning', key: 'earnings'
+  },
+  {
+    title: 'Delivery Settings', icon: require('../../../assets/settings1.png'),
+    route: 'DeliverySetting', key: 'deliverySettings'
+  },
+  {
+    title: 'Ratings & Reviews', icon: require('../../../assets/star.png'),
+    route: 'Ratingreview', key: 'reviews'
+  },
+  {
+    title: 'Documents & Verification', icon: require('../../../assets/document.png'),
+    route: 'DocandVeri', key: 'documents'
+  },
+  {
+    title: 'Notifications & Preferences', icon: require('../../../assets/notification.png'),
+    route: 'NotiandPrefere', key: 'notifications'
+  },
+  {
+    title: 'Help & Support', icon: require('../../../assets/support.png'), route:
+      'HelpandSupport', key: 'support'
+  },
   // { title: 'Profile Actions', icon: require('../../../assets/settings1.png'), route:
   //    'ProfileActions', key: 'actions' },
 ];
@@ -91,7 +111,7 @@ const RestaurantProfileScreen = ({ navigation }: any) => {
                 Spice Hub Restaurant
               </Text>
               <Text style={[styles.subText, { color: colors.inactive }]}>
-                Owner: Harshal Sharma
+                Owner: Gunjan Wanjare
               </Text>
               <Text style={[styles.subText, { color: colors.inactive }]}>
                 +91 9876543210
@@ -186,11 +206,11 @@ const RestaurantProfileScreen = ({ navigation }: any) => {
                 />
               </View>
             </View>
-            
+
             <Text style={[styles.popupTitle, { color: colors.text }]}>
               Logout
             </Text>
-            
+
             <Text style={[styles.popupText, { color: colors.textSecondary }]}>
               Are you sure you want to logout from your account?
             </Text>
@@ -226,8 +246,8 @@ export default RestaurantProfileScreen;
 /* ================= STYLES ================= */
 
 const styles = StyleSheet.create({
-  container: { 
-    flex: 1 
+  container: {
+    flex: 1
   },
 
   profileRow: {
@@ -237,20 +257,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: rs(8),
   },
-  
+
   profileImage: {
     width: rs(70),
     height: rs(70),
     borderRadius: rs(35),
     marginRight: rs(15),
   },
-  
+
   name: {
     fontSize: rs(18),
     fontFamily: getFontFamily('Bold'),
     fontWeight: getFontWeight('Bold'),
   },
-  
+
   subText: {
     fontSize: rs(14),
     fontFamily: getFontFamily('Regular'),
@@ -287,11 +307,11 @@ const styles = StyleSheet.create({
     borderBottomWidth: 0,
   },
 
-  menuLeft: { 
-    flexDirection: 'row', 
-    alignItems: 'center' 
+  menuLeft: {
+    flexDirection: 'row',
+    alignItems: 'center'
   },
-  
+
   menuIconWrap: {
     width: rs(40),
     height: rs(40),
@@ -300,20 +320,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: rs(14),
   },
-  
-  menuIcon: { 
-    width: rs(20), 
+
+  menuIcon: {
+    width: rs(20),
     height: rs(20),
     resizeMode: 'contain',
   },
-  
+
   menuText: {
     fontSize: rs(15),
     fontFamily: getFontFamily('Medium'),
     fontWeight: getFontWeight('500'),
   },
-  
-  arrow: { 
+
+  arrow: {
     fontSize: rs(26),
     marginLeft: rs(8),
   },
@@ -329,7 +349,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: rs(20),
   },
-  
+
   popupBox: {
     width: '100%',
     maxWidth: rs(320),
@@ -337,11 +357,11 @@ const styles = StyleSheet.create({
     padding: rs(24),
     alignItems: 'center',
   },
-  
+
   popupIconContainer: {
     marginBottom: rs(16),
   },
-  
+
   popupIconWrap: {
     width: rs(60),
     height: rs(60),
@@ -349,13 +369,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  
+
   popupIcon: {
     width: rs(28),
     height: rs(28),
     resizeMode: 'contain',
   },
-  
+
   popupTitle: {
     fontSize: rs(20),
     fontFamily: getFontFamily('SemiBold'),
@@ -363,7 +383,7 @@ const styles = StyleSheet.create({
     marginBottom: rs(8),
     textAlign: 'center',
   },
-  
+
   popupText: {
     fontSize: rs(14),
     textAlign: 'center',
@@ -372,37 +392,37 @@ const styles = StyleSheet.create({
     fontWeight: getFontWeight('400'),
     lineHeight: rs(20),
   },
-  
+
   popupButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
     gap: rs(12),
   },
-  
+
   popupBtn: {
     flex: 1,
     paddingVertical: rs(14),
     alignItems: 'center',
     borderRadius: rs(12),
   },
-  
+
   cancelBtn: {
     backgroundColor: '#F5F5F5',
     borderWidth: 1,
     borderColor: '#E0E0E0',
   },
-  
+
   cancelBtnText: {
     fontSize: rs(15),
     fontFamily: getFontFamily('Medium'),
     fontWeight: getFontWeight('500'),
   },
-  
+
   confirmBtn: {
     backgroundColor: '#FF5252',
   },
-  
+
   confirmBtnText: {
     color: '#FFFFFF',
     fontSize: rs(15),

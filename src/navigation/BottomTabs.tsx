@@ -3,7 +3,8 @@ import { Image, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { CurvedBottomBar } from 'react-native-curved-bottom-bar';
 import { ThemeContext } from '../theme/ThemeContext';
 
-import HomeScreen from '../screens/home/HomeScreen/HomeScreen';
+// Import the CORRECT Home screen
+import OrderProcessingHomeScreen from '../screens/home/HomeScreen/OrderProcessingHomeScreen';
 import FoodScreen from '../screens/home/FoodScreen/FoodScreen';
 import AddScreen from '../screens/home/Add/AddScreen';
 import Orders from '../screens/home/Add/foodScreen/HomeScreen/components/Orders/Orders';
@@ -82,9 +83,12 @@ export default function BottomTabs() {
     >
       <CurvedBottomBar.Screen name="Food" component={FoodScreen} position="LEFT" />
       <CurvedBottomBar.Screen name="Add" component={AddScreen} position="LEFT" />
-      <CurvedBottomBar.Screen name="Home" component={HomeScreen} position="CENTER" />
-      <CurvedBottomBar.Screen name="Orders" component={order} position="RIGHT" />
+      {/* CHANGED: Use OrderProcessingHomeScreen instead of HomeScreen */}
+      <CurvedBottomBar.Screen name="Home" component={OrderProcessingHomeScreen} position="CENTER" />
+      <CurvedBottomBar.Screen name="Bookings" component={order} position="RIGHT" />
       <CurvedBottomBar.Screen name="Profile" component={ProfileScreen} position="RIGHT" />
+      {/* Remove this line - Stack.Screen doesn't work in CurvedBottomBar */}
+      {/* <Stack.Screen name="OrderPrepHome" component={OrderPrepHome} /> */}
     </CurvedBottomBar.Navigator>
   );
 }

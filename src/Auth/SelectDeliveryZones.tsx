@@ -115,7 +115,10 @@ const SelectDeliveryZones = ({ navigation }: any) => {
                     <Text style={styles.zoneDesc}>{zone.desc}</Text>
                   </View>
 
-                  <View style={styles.checkbox}>
+                  <View style={[
+                    styles.checkbox,
+                    checked && styles.checkboxChecked
+                  ]}>
                     {checked && (
                       <Image
                         source={require('../assets/tick.png')}
@@ -152,8 +155,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: width * 0.05,
-     paddingTop: Platform.OS === 'ios' ? 10 : 30,
-
+    paddingTop: Platform.OS === 'ios' ? 10 : 30,
   },
 
   backBtn: {
@@ -274,16 +276,21 @@ const styles = StyleSheet.create({
     height: 26,
     borderRadius: 6,
     borderWidth: 2,
-    borderColor: COLORS.primary,
+    borderColor: '#D1D1D1', // Light gray when unchecked
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: COLORS.secondary,
   },
 
+  checkboxChecked: {
+    borderColor: '#259E29', // Green when checked
+    backgroundColor: '#259E29', // Green background when checked
+  },
+
   tickIcon: {
     width: 16,
     height: 16,
-    tintColor: COLORS.primary,
+    tintColor: COLORS.secondary, // White tick on green background
     resizeMode: 'contain',
   },
 

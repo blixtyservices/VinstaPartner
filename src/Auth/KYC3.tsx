@@ -45,10 +45,10 @@ const KYC3 = ({ navigation }: any) => {
         </Text>
 
         {/* Account holder name */}
-        <Text style={styles.label}>Account holder name</Text>
+        <Text style={styles.label}>Your bank name</Text>
         <TextInput
           style={styles.input}
-          placeholder="Enter account holder name"
+          placeholder="Enter Your bank name"
           placeholderTextColor={COLORS.placeholder}
           value={accountName}
           onChangeText={setAccountName}
@@ -66,10 +66,10 @@ const KYC3 = ({ navigation }: any) => {
         />
 
         {/* IFSC */}
-        <Text style={styles.label}>IFSC code</Text>
+        <Text style={styles.label}>IFSC Number</Text>
         <TextInput
           style={styles.input}
-          placeholder="Enter IFSC code"
+          placeholder="Enter IFSC"
           placeholderTextColor={COLORS.placeholder}
           autoCapitalize="characters"
           value={ifsc}

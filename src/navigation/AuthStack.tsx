@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 /* Auth */
 import Splash from '../Auth/Splash';
+import OnboardingScreen from '../Auth/OnboardingScreen';
 import Login from '../Auth/Login';
 import OtpVerificationScreen from '../Auth/OtpVerificationScreen';
 import KYC1 from '../Auth/KYC1';
@@ -51,11 +52,18 @@ import ProfileActions from '../screens/home/Profile/ProfileActions';
 import Chat from '../screens/home/OrdersTab/Chat';
 const Stack = createNativeStackNavigator();
 
+// import OrderPrepHome from '../../../VinstaPartner/src/screens/HomeN/HomeScreen/OrderPreparing';
 export default function AuthStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       {/* Auth Flow */}
       <Stack.Screen name="Splash" component={Splash} />
+
+      <Stack.Screen
+        name="Onboarding"
+        component={OnboardingScreen}
+      />
+      
       <Stack.Screen name="Login" component={Login} />
       <Stack.Screen name="OtpVerification" component={OtpVerificationScreen} />
 
@@ -81,7 +89,10 @@ export default function AuthStack() {
       <Stack.Screen name="Food4" component={Food4} />
 
       {/* App */}
+
+
       <Stack.Screen name="Home" component={AppStack} />
+      {/* <Stack.Screen name="OrderPrepHome" component={OrderPrepHome} /> */}
       <Stack.Screen name="PricingScreen" component={PricingScreen} />
       <Stack.Screen name="PricingBrowse" component={PricingBrowse} />
       <Stack.Screen name="PricingAddPromo" component={PricingAddPromo} />
@@ -108,6 +119,7 @@ export default function AuthStack() {
       />
       <Stack.Screen name="TrackOrder" component={TrackOrder} />
        <Stack.Screen name="Chat" component={Chat} />
+
 
       {/* //Orders file  */}
 

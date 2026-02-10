@@ -1,8 +1,8 @@
+// src/Auth/Splash.tsx
 import React, { useEffect } from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { getLogin } from '../utils/storage';
 
-// use Splash.png from assets
 const splashImage = require('../assets/Splash.png');
 
 export default function Splash({ navigation }) {
@@ -14,7 +14,7 @@ export default function Splash({ navigation }) {
         if (isLoggedIn) {
           navigation.replace('Home');
         } else {
-          navigation.replace('Login');
+          navigation.replace('Onboarding', { screenNumber: 1 });
         }
       }, 2000);
 
@@ -35,14 +35,14 @@ export default function Splash({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF', // white background
+    backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 24,
   },
   logo: {
-    width: '60%', // responsive width
-    height: '30%', // responsive height
+    width: '60%',
+    height: '30%',
     marginBottom: 16,
   },
   title: {
