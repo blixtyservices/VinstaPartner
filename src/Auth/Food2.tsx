@@ -129,16 +129,30 @@ const Food2 = ({ navigation }: any) => {
         <Text style={styles.sectionTitle}>Dietary Information (Optional)</Text>
 
         <Text style={styles.label}>Calories</Text>
-        <TextInput style={styles.input} placeholder="55 kcal" />
+        <TextInput
+          style={styles.input}
+          placeholder="55 kcal"
+          placeholderTextColor="#989898"
+        />
 
         <Text style={styles.label}>Protein (g)</Text>
-        <TextInput style={styles.input} placeholder="10 gm" />
+        <TextInput
+          style={styles.input}
+          placeholder="10 gm"
+          placeholderTextColor="#989898"
+        />
 
         <Text style={styles.label}>Cholesterol (mg)</Text>
-        <TextInput style={styles.input} placeholder="15 mg" />
+        <TextInput
+          style={styles.input}
+          placeholder="15 mg"
+          placeholderTextColor="#989898"
+        />
 
         {/* Image upload */}
-        <Text style={styles.label}>Food Image</Text>
+        <Text style={styles.label}>
+          Food Image <Text style={styles.subLabel}>(Select more than 4 images)</Text>
+        </Text>
         <TouchableOpacity
           style={styles.uploadBox}
           onPress={() => setPickerVisible(true)}
@@ -149,7 +163,7 @@ const Food2 = ({ navigation }: any) => {
             <>
               <Text style={styles.uploadText}>Image</Text>
               <Image
-                source={require('../assets/upload.png')}
+                source={require('../assets/uploadNew.png')}
                 style={styles.uploadIcon}
               />
             </>
@@ -215,8 +229,7 @@ const styles = StyleSheet.create({
 
   container: {
     paddingHorizontal: width * 0.06,
-   paddingTop: Platform.OS === 'ios' ? 10 : 30,
-
+    paddingTop: Platform.OS === 'ios' ? 10 : 30,
     paddingBottom: 60,
   },
 
@@ -227,14 +240,23 @@ const styles = StyleSheet.create({
     paddingRight: width * 0.06,
   },
 
-  progressImg: { width: 64, height: 64, marginRight: 16 },
+  progressImg: {
+    width: 64,
+    height: 64,
+    marginRight: 16,
+    resizeMode: 'contain'
+  },
 
-  headerTextWrap: { flex: 1, alignItems: 'flex-end' },
+  headerTextWrap: {
+    flex: 1,
+    alignItems: 'flex-end'
+  },
 
   headerTitle: {
     fontSize: 18,
     fontFamily: getFontFamily('SemiBold'),
     fontWeight: getFontWeight('SemiBold'),
+    color: COLORS.text,
   },
 
   headerSubTitle: {
@@ -260,6 +282,11 @@ const styles = StyleSheet.create({
     marginTop: 18,
     marginBottom: 8,
     fontFamily: getFontFamily('Medium'),
+    color: COLORS.text,
+  },
+
+  subLabel: {
+    color: '#989898', // Light gray color
   },
 
   sectionTitle: {
@@ -280,7 +307,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  inputText: { fontSize: 15 },
+  inputText: {
+    fontSize: 15,
+    color: COLORS.text,
+  },
 
   input: {
     borderWidth: 1,
@@ -288,9 +318,16 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 16,
     backgroundColor: COLORS.secondary,
+    fontSize: 15,
+    color: COLORS.text,
   },
 
-  icon: { width: 14, height: 14 },
+  icon: {
+    width: 14,
+    height: 14,
+    resizeMode: 'contain',
+    tintColor: COLORS.text,
+  },
 
   uploadBox: {
     borderWidth: 1,
@@ -302,11 +339,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  uploadText: { color: COLORS.muted },
+  uploadText: {
+    color: COLORS.muted,
+    fontSize: 15,
+  },
 
-  uploadIcon: { width: 20, height: 20, tintColor: COLORS.primary },
+  uploadIcon: {
+    width: 20,
+    height: 20,
+    tintColor: COLORS.primary,
+    resizeMode: 'contain',
+  },
 
-  foodImage: { width: '100%', height: 120, borderRadius: 12 },
+  foodImage: {
+    width: '100%',
+    height: 120,
+    borderRadius: 12,
+    resizeMode: 'cover',
+  },
 
   /* BUTTONS — SAME AS FOOD1 */
   buttonRow: {
@@ -324,7 +374,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  backText: { color: COLORS.primary, fontSize: 16 },
+  backText: {
+    color: COLORS.primary,
+    fontSize: 16,
+    fontFamily: getFontFamily('Medium'),
+  },
 
   nextBtn: {
     flex: 1,
@@ -341,7 +395,10 @@ const styles = StyleSheet.create({
     fontFamily: getFontFamily('Bold'),
   },
 
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.3)' },
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.3)'
+  },
 
   bottomSheet: {
     backgroundColor: COLORS.secondary,
@@ -354,6 +411,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
+  },
+
+  optionText: {
+    fontSize: 16,
+    color: COLORS.text,
   },
 
   modalOverlay: {
@@ -386,7 +448,11 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
 
-  modalOptionText: { textAlign: 'center', fontSize: 16 },
+  modalOptionText: {
+    textAlign: 'center',
+    fontSize: 16,
+    color: COLORS.text,
+  },
 
   modalCancel: {
     backgroundColor: COLORS.primary,
@@ -398,5 +464,6 @@ const styles = StyleSheet.create({
     color: COLORS.secondary,
     textAlign: 'center',
     fontSize: 16,
+    fontFamily: getFontFamily('SemiBold'),
   },
 });

@@ -101,9 +101,7 @@ const Food4 = ({ navigation }: any) => {
         {offerEnabled &&
           offers.map((offer, index) => (
             <View key={index}>
-              <Text style={styles.offerTitle}>
-                Offer {index + 1}
-              </Text>
+             
 
               <Text style={styles.label}>
                 Timing threshold for discount

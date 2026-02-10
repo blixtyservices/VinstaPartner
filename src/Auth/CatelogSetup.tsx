@@ -48,7 +48,6 @@ const CatelogSetup = ({ navigation }: any) => {
 
       const file = result.assets[0];
 
-      // Basic CSV validation by mime or extension
       const isCsvMime =
         file.mimeType === 'text/csv' ||
         file.mimeType === 'application/vnd.ms-excel';
@@ -76,21 +75,14 @@ const CatelogSetup = ({ navigation }: any) => {
   };
 
   const handleSelectPress = () => {
-    // You can validate csvFile here if method === 'csv'
-    // if (method === 'csv' && !csvFile) {
-    //   Alert.alert('CSV required', 'Please select a CSV file first.');
-    //   return;
-    // }
-
     navigation.navigate('Food1', {
-      csvFile, // pass file info if needed
+      csvFile,
       method,
     });
   };
 
   return (
     <View style={styles.root}>
-      {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -107,55 +99,57 @@ const CatelogSetup = ({ navigation }: any) => {
         <View style={{ width: 44 }} />
       </View>
 
-      {/* Page Title */}
       <Text style={styles.pageTitle}>Catlog setup</Text>
       <Text style={styles.pageDesc}>Add your product for start selling</Text>
 
-      {/* Method Card */}
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Choose setup method</Text>
+      {/* "Choose setup method" as a standalone heading */}
+      <Text style={styles.setupMethodTitle}>Choose setup method</Text>
 
-        <View style={styles.methodsRow}>
-          <TouchableOpacity
-            style={[styles.methodBox, method === 'csv' && styles.methodActive]}
-            onPress={() => setMethod('csv')}
-          >
-            <View style={styles.methodIconWrap}>
-              <Image
-                source={require('../assets/csv.png')}
-                style={styles.methodIcon}
-                resizeMode="contain"
-              />
-            </View>
-            <Text style={styles.methodTitle}>CSV Import</Text>
-            <Text style={styles.methodDesc}>
-              Upload csv file with product catalog
-            </Text>
-          </TouchableOpacity>
+      {/* Two boxes inline */}
+      <View style={styles.methodsRow}>
+        {/* CSV Import Box */}
+        <TouchableOpacity
+          style={[
+            styles.methodBox,
+            method === 'csv' && styles.methodBoxActive
+          ]}
+          onPress={() => setMethod('csv')}
+        >
+          <View style={styles.methodIconWrap}>
+            <Image
+              source={require('../assets/csv.png')}
+              style={styles.methodIcon}
+              resizeMode="contain"
+            />
+          </View>
+          <Text style={styles.methodTitle}>CSV Import</Text>
+          <Text style={styles.methodDesc}>
+            Upload csv file with product catalog
+          </Text>
+        </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[
-              styles.methodBox,
-              method === 'manual' && styles.methodActive,
-            ]}
-            onPress={() => setMethod('manual')}
-          >
-            <View style={styles.methodIconWrap}>
-              <Image
-                source={require('../assets/mannual.png')}
-                style={styles.methodIcon}
-                resizeMode="contain"
-              />
-            </View>
-            <Text style={styles.methodTitle}>Manually</Text>
-            <Text style={styles.methodDesc}>
-              Upload csv file with product catalog
-            </Text>
-          </TouchableOpacity>
-        </View>
+        {/* Manual Box */}
+        <TouchableOpacity
+          style={[
+            styles.methodBox,
+            method === 'manual' && styles.methodBoxActive
+          ]}
+          onPress={() => setMethod('manual')}
+        >
+          <View style={styles.methodIconWrap}>
+            <Image
+              source={require('../assets/mannual.png')}
+              style={styles.methodIcon}
+              resizeMode="contain"
+            />
+          </View>
+          <Text style={styles.methodTitle}>Manually</Text>
+          <Text style={styles.methodDesc}>
+            Upload csv file with product catalog
+          </Text>
+        </TouchableOpacity>
       </View>
 
-      {/* CSV Upload */}
       {method === 'csv' && (
         <TouchableOpacity
           style={styles.uploadBox}
@@ -176,7 +170,6 @@ const CatelogSetup = ({ navigation }: any) => {
         </TouchableOpacity>
       )}
 
-      {/* Select Button */}
       <TouchableOpacity
         style={styles.selectBtn}
         onPress={handleSelectPress}
@@ -184,7 +177,6 @@ const CatelogSetup = ({ navigation }: any) => {
         <Text style={styles.selectText}>Select</Text>
       </TouchableOpacity>
 
-      {/* Bottom Sheet */}
       <Modal transparent animationType="slide" visible={showPicker}>
         <View style={styles.modalOverlay}>
           <TouchableOpacity
@@ -237,8 +229,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-     paddingTop: Platform.OS === 'ios' ? 10 : 30,
-
+    paddingTop: Platform.OS === 'ios' ? 10 : 30,
     marginBottom: 24,
   },
 
@@ -280,17 +271,10 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
 
-  card: {
-    backgroundColor: '#FFF5EC',
-    borderRadius: 18,
-    padding: 18,
-    marginBottom: 26,
-  },
-
-  cardTitle: {
+  setupMethodTitle: {
     ...commonText,
     fontSize: 18,
-    color: COLORS.primary,
+    color: '#E87C23',
     fontFamily: getFontFamily('Bold'),
     marginBottom: 16,
   },
@@ -298,20 +282,22 @@ const styles = StyleSheet.create({
   methodsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    marginBottom: 26,
   },
 
   methodBox: {
     width: '48%',
-    backgroundColor: '#FFF0E2',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 16,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E0E0E0', // Normal solid border
   },
 
-  methodActive: {
-    borderWidth: 1,
-    borderColor: COLORS.primary,
-    backgroundColor: '#FFF7EF',
+  methodBoxActive: {
+    borderColor: '#E87C23', // Orange border when selected
+    backgroundColor: '#FFF5EC',
   },
 
   methodIconWrap: {
@@ -329,29 +315,35 @@ const styles = StyleSheet.create({
     ...commonText,
     fontSize: 16,
     fontFamily: getFontFamily('Medium'),
+    color: '#333333',
+    marginBottom: 4,
+    textAlign: 'center',
   },
 
   methodDesc: {
     ...commonText,
     fontSize: 13,
-    color: COLORS.muted,
-    textAlign: 'center',
+    color: '#666666',
     fontFamily: getFontFamily('Regular'),
+    textAlign: 'center',
   },
 
   uploadBox: {
-    backgroundColor: '#F2F2F2',
+    backgroundColor: 'transparent',
     borderRadius: 18,
     alignItems: 'center',
     paddingVertical: 36,
     marginBottom: 30,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: '#DDDDDD',
   },
 
   uploadCircle: {
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: '#D9D9D9',
+    backgroundColor: '#DDDDDD',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,

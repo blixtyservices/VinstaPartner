@@ -116,7 +116,7 @@ const KYC1 = ({ navigation }: any) => {
         {/* Section */}
         <Text style={styles.sectionTitle}>KYC Upload</Text>
         <Text style={styles.sectionDesc}>
-         Next step business details
+          Please submit the following details to complete your KYC process.
         </Text>
 
         {/* PAN */}
